@@ -1,91 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ima & Lira — Gestion</title>
+<meta name="theme-color" content="#29234f">
+<title>Ima & Lira — Comptabilité Vinted</title>
 <style>
-:root{--bg:#f5f6fa;--card:#fff;--ink:#20243a;--muted:#70758a;--line:#e6e8f0;--purple:#6857d9;--purple2:#eeeaff;--green:#16845b;--greenbg:#e7f6ef;--orange:#b66a17;--orangebg:#fff3df;--red:#bd4545;--shadow:0 8px 26px rgba(28,33,65,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(120deg,#28244f,#6356c8);color:#fff;padding:25px max(20px,calc((100% - 1200px)/2)) 20px}
-.head{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-h1{margin:0;font-size:25px;letter-spacing:-.5px}header p{margin:5px 0 0;color:#dedbff;font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:650;cursor:pointer;font-size:13px}.btn:hover{filter:brightness(.97)}.btn.primary{background:var(--purple);border-color:var(--purple);color:white}.btn.light{background:#ffffff1b;color:white;border-color:#ffffff55}
-nav{max-width:1200px;margin:18px auto 0;display:flex;gap:7px;overflow:auto}
-.tab{background:#ffffff18;border:1px solid #ffffff32;color:#e6e4ff;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap;font-weight:650}
-.tab.active{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-main{max-width:1200px;margin:24px auto;padding:0 18px 50px}.panel{display:none}.panel.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}
-.kpi .label{color:var(--muted);font-size:12px;font-weight:650}.kpi .value{font-size:25px;font-weight:780;letter-spacing:-.7px;margin-top:7px}.kpi .sub{font-size:12px;color:var(--muted);margin-top:3px}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 12px;flex-wrap:wrap}.section-title h2{font-size:18px;margin:0}.section-title p{color:var(--muted);font-size:13px;margin:3px 0 0}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.field,select{border:1px solid var(--line);border-radius:9px;background:white;padding:9px 10px;color:var(--ink);font:inherit;font-size:13px;min-width:0}
-input[type="text"],input[type="number"]{width:100%}input[type="number"]{min-width:72px}
-.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;min-width:1020px}th,td{padding:10px 9px;text-align:left;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}th{background:#fafaff;color:#6c7085;font-size:11px;text-transform:uppercase;letter-spacing:.035em;position:sticky;top:0;z-index:1}tr:last-child td{border-bottom:0}td input,td select{padding:7px 6px;border:1px solid #e5e6ee;border-radius:7px;font-size:12px;background:#fff}td .num{width:83px}td .name{min-width:155px}td .person{width:85px}td .status{width:115px}
-.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:11px;font-weight:700}.paid{background:var(--greenbg);color:var(--green)}.pending{background:var(--orangebg);color:var(--orange)}.neutral{background:#f0f1f6;color:#6f7385}
-.note{background:#f0efff;border:1px solid #dedaff;padding:12px 14px;border-radius:12px;color:#51489d;font-size:13px;margin:14px 0}
-.muted{color:var(--muted)}.small{font-size:12px}.money{font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.chart-card h3{margin:0 0 10px;font-size:15px}.chart{width:100%;height:280px;display:block}.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
-.balance{display:grid;grid-template-columns:1fr 1fr;gap:14px}.balance .card h3{margin:0 0 6px;font-size:16px}.big{font-size:24px;font-weight:800}.list{display:grid;gap:8px}.lineitem{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.lineitem:last-child{border:0}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-grid,.balance{grid-template-columns:1fr}.kpi .value{font-size:21px}header{padding:20px 16px 15px}main{padding:0 11px 35px}.section-title{align-items:flex-start}}
-@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.kpi .value{font-size:18px}.btn{padding:8px 10px}}
+:root{--bg:#f5f6fb;--paper:#fff;--ink:#24243b;--muted:#70738a;--line:#e6e7ef;--purple:#6857d9;--pale:#efedff;--green:#16845b;--amber:#a96413;--red:#b64040;--shadow:0 6px 22px #24204b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#29234f,#6556ca);color:white;padding:22px max(16px,calc((100% - 1220px)/2)) 0}
+.top{max-width:1220px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:24px;margin:0}header p{margin:4px 0 16px;color:#dedbff;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;font-weight:650;cursor:pointer}.btn.primary{background:var(--purple);color:#fff;border-color:var(--purple)}.btn.light{background:#ffffff1a;border-color:#ffffff55;color:white}
+nav{max-width:1220px;margin:auto;display:flex;gap:6px;overflow-x:auto}.tab{border:1px solid #ffffff30;background:#ffffff16;color:#eeecff;padding:10px 15px;border-radius:10px 10px 0 0;white-space:nowrap;cursor:pointer;font-weight:650}.tab.active{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+main{max-width:1220px;margin:22px auto;padding:0 16px 44px}.view{display:none}.view.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow);min-width:0}.klabel{font-size:12px;color:var(--muted);font-weight:650}.kvalue{font-size:24px;font-weight:800;margin-top:5px;letter-spacing:-.5px}.ksub{font-size:11px;color:var(--muted);margin-top:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 11px}.bar h2{font-size:18px;margin:0}.bar p{font-size:12px;color:var(--muted);margin:3px 0 0}
+input,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:#fff;color:var(--ink)}input[type=number]{width:90px}input.name{min-width:175px;width:100%}select.person{width:84px}select.status{min-width:105px}
+.tablebox{overflow:auto;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:1120px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;font-size:12px}th{position:sticky;top:0;background:#f9f9ff;color:#686b80;font-size:10px;text-transform:uppercase;letter-spacing:.04em;z-index:1}tr:last-child td{border-bottom:0}td input,td select{font-size:12px;padding:6px}
+.money{font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:3px 7px;border-radius:30px;font-size:10px;font-weight:750}.yes{background:#e5f5ed;color:#14764f}.no{background:#fff1dc;color:#a15e0c}.neutral{background:#f0f1f6;color:#6b6f82}
+.note{border:1px solid #dedaff;background:#f0efff;color:#51489d;border-radius:11px;padding:12px 14px;font-size:12px;margin:14px 0}.warning{border:1px solid #f0d7b6;background:#fff7eb;color:#885214;border-radius:11px;padding:12px 14px;font-size:12px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.personcard h3{margin:0;font-size:15px}.big{font-size:24px;font-weight:800;margin:6px 0}.muted{color:var(--muted)}.small{font-size:11px}
+.chart{width:100%;height:280px;display:block}.charttitle{font-size:14px;font-weight:700;margin:0 0 8px}.listrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}.listrow:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(max-width:750px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.split{grid-template-columns:1fr}header{padding:18px 13px 0}main{padding:0 10px 35px}.kvalue{font-size:20px}}
+@media(max-width:370px){.kvalue{font-size:18px}}
 </style>
 </head>
 <body>
-<header>
- <div class="head">
-  <div><h1>🤝 Ima & Lira</h1><p>Suivi des achats, ventes, bénéfices et virements — fichier autonome hors connexion</p></div>
-  <div class="actions">
-   <button class="btn light" id="exportJson">Exporter la sauvegarde</button>
-   <button class="btn light" id="importBtn">Importer</button>
-   <input type="file" id="importFile" accept="application/json" hidden>
-  </div>
- </div>
- <nav>
-  <button class="tab active" data-tab="dashboard">Vue d'ensemble</button>
-  <button class="tab" data-tab="products">Produits & calculs</button>
-  <button class="tab" data-tab="accounts">Comptabilité Ima / Lira</button>
-  <button class="tab" data-tab="stats">Statistiques</button>
- </nav>
-</header>
+<header><div class="top">
+<div><h1>🤝 Ima & Lira</h1><p>Suivi des achats, ventes Vinted, bénéfices et transferts bancaires · 20 lignes importées de la photo</p></div>
+<div class="actions"><button class="btn light" id="export">Exporter sauvegarde</button><button class="btn light" id="import">Importer sauvegarde</button><input id="file" type="file" accept="application/json" hidden></div>
+</div>
+<nav>
+<button class="tab active" data-view="history">Historique des produits</button>
+<button class="tab" data-view="accounts">Comptabilité Ima / Lira</button>
+<button class="tab" data-view="stats">Statistiques</button>
+</nav></header>
 <main>
-<section class="panel active" id="dashboard">
- <div class="grid" id="mainKpis"></div>
- <div class="section-title"><div><h2>À surveiller</h2><p>Les informations incomplètes ou les transferts non confirmés.</p></div><button class="btn primary" onclick="switchTab('products')">Modifier les produits</button></div>
- <div class="card" id="alerts"></div>
- <div class="note"><b>Règle appliquée :</b> le prix d'achat est d'abord remboursé à l'acheteur. Le bénéfice (vente − achat) est ensuite partagé à 50/50. Si acheteur et vendeur sont la même personne, cette personne récupère sa mise et conserve sa moitié de bénéfice ; l'autre compte reçoit l'autre moitié. Les calculs sont automatiques et les champs restent modifiables.</div>
+<section class="view active" id="history">
+<div class="cards" id="historyKpis"></div>
+<div class="bar"><div><h2>Historique complet</h2><p>Les 20 lignes de la photo sont préchargées. Modifie directement les cellules.</p></div>
+<div class="actions"><input id="search" placeholder="Rechercher un article…" style="min-width:190px"><button class="btn" id="reset">↺ Restaurer les 20 lignes photo</button><button class="btn primary" id="add">＋ Ajouter</button></div></div>
+<div class="tablebox"><table><thead><tr>
+<th>Article</th><th>A acheté</th><th>A vendu / encaissé</th><th>Achat €</th><th>Vente €</th><th>Bénéfice calculé €</th><th>Part chacun €</th><th>Price Shared photo €</th><th>Ima reçoit €</th><th>Lira reçoit €</th><th>Transfert à faire</th><th>Virement</th><th></th>
+</tr></thead><tbody id="historyRows"><tr><td colspan="13">Chargement de l’historique…</td></tr></tbody></table></div>
+<div class="note"><b>Lecture comptable :</b> le prix de vente est encaissé sur le compte de la personne indiquée dans « A vendu ». La mise d'achat est remboursée à la personne indiquée dans « A acheté ». Le bénéfice (vente − achat) est partagé à 50/50. Le transfert proposé fait donc reverser par le vendeur la somme nécessaire à l'autre compte. « Price Shared photo » conserve séparément la valeur manuscrite de la feuille, sans l'utiliser pour recalculer la répartition.</div>
+<div class="warning"><b>À vérifier :</b> la ligne « Rainy Jacket S Green » indique 49 € d'achat, 45 € de vente et 21 € dans Price Shared. Ces chiffres sont conservés tels qu'ils apparaissent sur la photo, même si le calcul donne une perte de 4 € (et non un bénéfice partagé de 21 €). La valeur d'achat de la 2e ligne semble être 17 € ; confirme-la si besoin.</div>
 </section>
-<section class="panel" id="products">
- <div class="section-title"><div><h2>Registre des produits</h2><p>Modifie directement les cellules. Les montants se recalculent automatiquement.</p></div>
- <div class="toolbar"><input class="field" id="search" placeholder="Rechercher un produit…" style="width:190px"><button class="btn primary" id="addRow">＋ Ajouter un produit</button></div></div>
- <div class="table-wrap"><table><thead><tr>
- <th>Article</th><th>A acheté</th><th>A vendu (compte Vinted)</th><th>Achat (€)</th><th>Vente (€)</th><th>Bénéfice (€)</th><th>Part bénéfice chacun (€)</th><th>Ima reçoit (€)</th><th>Lira reçoit (€)</th><th>Transfert à faire</th><th>Virement</th><th></th>
- </tr></thead><tbody id="productRows"></tbody></table></div>
- <p class="small muted">Les colonnes Ima et Lira indiquent la somme attribuée à chaque compte sur le prix de vente. L'acheteur récupère sa mise, puis le bénéfice est partagé à 50/50. Le transfert indique quel compte doit envoyer combien à l'autre. Les lignes incomplètes restent non calculées.</p>
+<section class="view" id="accounts">
+<div class="bar"><div><h2>Comptabilité par compte</h2><p>Sommes attribuées à chacun sur l'ensemble des ventes calculables.</p></div></div>
+<div class="split" id="balances"></div>
+<div class="card" style="margin-top:13px"><h3 style="margin:0 0 8px;font-size:15px">Virements à effectuer, vente par vente</h3><div id="transferSummary" class="small muted" style="margin-bottom:8px"></div>
+<div class="tablebox" style="box-shadow:none"><table style="min-width:800px"><thead><tr><th>Article</th><th>Compte vendeur (envoie)</th><th>Compte acheteur (reçoit)</th><th>Montant</th><th>Statut</th></tr></thead><tbody id="transferRows"></tbody></table></div></div>
+<div class="note">La mention « Done » de la dernière colonne de la photo est reprise comme « Effectué ». Les cases vides restent « À faire ». Le statut est un suivi : le changer ne modifie pas les sommes attribuées ni les bénéfices.</div>
 </section>
-<section class="panel" id="accounts">
- <div class="section-title"><div><h2>Comptabilité Ima / Lira</h2><p>Répartition de chaque vente entre les deux comptes, avec remboursement de la mise à l'acheteur et suivi du transfert entre comptes.</p></div></div>
- <div class="balance" id="balances"></div>
- <div class="section-title"><div><h2>Suivi des virements par article</h2><p>Coche « Effectué » uniquement lorsque le transfert entre Ima et Lira est réellement terminé.</p></div></div>
- <div class="table-wrap"><table style="min-width:760px"><thead><tr><th>Article</th><th>A acheté</th><th>A vendu / encaissé</th><th>Compte qui envoie</th><th>Compte qui reçoit</th><th>Montant à transférer</th><th>Virement</th></tr></thead><tbody id="transferRows"></tbody></table></div>
- <div class="note">Le compte qui a vendu (et encaissé la vente sur Vinted) effectue le transfert indiqué. Si l'acheteur et le vendeur sont différents, le vendeur reverse à l'acheteur sa mise d'achat + la moitié du bénéfice. S'ils sont identiques, il reverse simplement la moitié du bénéfice à l'autre compte. « Done » signifie que ce transfert a été effectué.</div>
+<section class="view" id="stats">
+<div class="cards" id="statsKpis"></div>
+<div class="two">
+<div class="card"><h3 class="charttitle">Bénéfice par produit (€)</h3><canvas id="marginChart" class="chart"></canvas></div>
+<div class="card"><h3 class="charttitle">Investissement et chiffre d'affaires (€)</h3><canvas id="compareChart" class="chart"></canvas></div>
+</div>
+<div class="bar"><div><h2>Détail de rentabilité</h2><p>Marge sur vente = bénéfice / vente. Rentabilité = bénéfice / achat.</p></div></div>
+<div class="tablebox"><table style="min-width:720px"><thead><tr><th>Article</th><th>Achat €</th><th>Vente €</th><th>Bénéfice €</th><th>Marge / vente</th><th>Rentabilité / achat</th></tr></thead><tbody id="statsRows"></tbody></table></div>
 </section>
-<section class="panel" id="stats">
- <div class="grid" id="statsKpis"></div>
- <div class="stat-grid">
-  <div class="card chart-card"><h3>Marge par produit (€)</h3><canvas class="chart" id="marginChart"></canvas><div class="legend"><span><i class="dot" style="background:#6b5bd2"></i>Marge brute</span></div></div>
-  <div class="card chart-card"><h3>Investissement et chiffre d'affaires (€)</h3><canvas class="chart" id="compareChart"></canvas><div class="legend"><span><i class="dot" style="background:#9b91e8"></i>Investissement</span><span><i class="dot" style="background:#269b73"></i>Chiffre d'affaires</span></div></div>
- </div>
- <div class="section-title"><div><h2>Rentabilité détaillée</h2><p>La marge (%) est calculée sur le prix de vente ; la rentabilité (%) sur l'investissement.</p></div></div>
- <div class="table-wrap"><table style="min-width:760px"><thead><tr><th>Produit</th><th>Achat (€)</th><th>Vente (€)</th><th>Bénéfice (€)</th><th>Marge / vente (%)</th><th>Rentabilité / achat (%)</th></tr></thead><tbody id="statsRows"></tbody></table></div>
-</section>
-</main>
-<footer>Application locale Ima & Lira · Les données restent dans ce navigateur. Pense à exporter régulièrement une sauvegarde JSON.</footer>
+</main><footer>Application autonome · GitHub Pages compatible · Sauvegarde locale dans ce navigateur</footer>
 <script>
-const seed = [
-["Rainy Jacket S Red","Lira","Ima",10,35,12.5,true],
+const SEED = [
+["Rainy Jacket S Red","Lira","Lira",10,35,12.5,true],
 ["Rainy Jacket M Red","Lira","Lira",17,45,14,true],
 ["Rainy Jacket S Blue","Lira","Lira",10,20,5,true],
 ["Rainy Jacket S Green","Lira","Lira",49,45,21,true],
@@ -94,131 +76,126 @@ const seed = [
 ["Doudoune S femme","Ima","Lira",15,30,7.5,true],
 ["Doudoune Simond","Ima","Lira",57,100,21.5,true],
 ["Doudoune Homme","Ima","Ima",20,75,27.5,true],
-["Doudoune Simond bleu M","Ima","Ima",56,110,27,false],
-["Doudoune Simond le…","Ima","Lira",67,90,11.5,true],
+["Doudoune Simond Red M","Ima","Ima",56,110,27,false],
+["Doudoune Simond leboncoin","Ima","Lira",67,90,11.5,true],
 ["Doudoune M femme","Lira","Ima",15,20,2.5,true],
 ["Rainy Jacket S Green New","Lira","",25,null,null,false],
 ["Doudoune Pine L","Lira","Ima",27,null,null,false],
 ["Dickies Hoodie","Ima","Lira",null,15,7.5,false],
-["Rainy Jacket S Menford…","Lira","Ima",38,85,23.5,false],
+["Rainy Jacket S Menfordlat","Lira","Ima",38,85,23.5,false],
 ["Doudoune S femme","Lira","Ima",15,null,null,false],
 ["Rainy Jacket L homme","Lira","",24,null,null,false],
 ["Rainy Jacket S Red","Lira","",8,null,null,false],
 ["Doudoune M femme","Ima","",null,null,null,false]
 ];
-let rows = seed.map((r,i)=>({id:i+1,name:r[0],buyer:r[1],seller:r[2],buy:r[3],sell:r[4],sharedSource:r[5],done:r[6]}));
-const key='imaLiraLedgerV1';
-try{const saved=localStorage.getItem(key);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))rows=parsed}}catch(e){}
-const euro=n=>n==null||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-const num=n=>n==null||n===''?null:Number(n);
+const STORE_KEY='ima-lira-ledger-github-v2';
+let rows;
+try{
+ const raw=localStorage.getItem(STORE_KEY);
+ const parsed=raw?JSON.parse(raw):null;
+ rows=Array.isArray(parsed)&&parsed.length>0&&parsed.every(r=>r&&typeof r.name==='string')?parsed:null;
+}catch(e){rows=null}
+if(!rows){
+ rows=SEED.map((r,i)=>({id:i+1,name:r[0],buyer:r[1],seller:r[2],buy:r[3],sell:r[4],sharedSource:r[5],done:r[6]}));
+}
+const $=id=>document.getElementById(id);
+const money=n=>n===null||n===undefined||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const number=v=>v===''||v===null||v===undefined?null:Number(v);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function calc(r){
- const b=num(r.buy),s=num(r.sell);
- if(b===null||s===null||!r.buyer||!r.seller)return {valid:false,margin:null,half:null,ima:null,lira:null,total:s,transfer:null,payer:null,payee:null};
- const margin=s-b,half=margin/2;
- // L'acheteur récupère sa mise + la moitié du bénéfice.
- // Le compte qui a vendu reçoit l'autre moitié du bénéfice.
+ const buy=number(r.buy),sell=number(r.sell);
+ if(buy===null||sell===null||!r.buyer||!r.seller)return {valid:false};
+ const profit=sell-buy,half=profit/2;
  let ima=0,lira=0;
- const buyerAmount=b+half, sellerAmount=half;
+ const buyerPart=buy+half,otherPart=half;
  if(r.buyer===r.seller){
-   // Même compte à l'achat et à la vente : mise + moitié du bénéfice pour lui,
-   // moitié du bénéfice pour l'autre compte.
-   if(r.buyer==='Ima'){ima+=buyerAmount;lira+=half;}else{lira+=buyerAmount;ima+=half;}
+   if(r.buyer==='Ima'){ima=buyerPart;lira=otherPart}else{lira=buyerPart;ima=otherPart}
  }else{
-   if(r.buyer==='Ima')ima+=buyerAmount; else lira+=buyerAmount;
-   if(r.seller==='Ima')ima+=sellerAmount; else lira+=sellerAmount;
+   if(r.buyer==='Ima')ima+=buyerPart;else lira+=buyerPart;
+   if(r.seller==='Ima')ima+=otherPart;else lira+=otherPart;
  }
- // Le compte vendeur encaisse la vente puis reverse à l'autre compte.
- const payer=r.seller;
- const payee=(r.buyer===r.seller)?(r.seller==='Ima'?'Lira':'Ima'):r.buyer;
- const transfer=(r.buyer===r.seller)?half:(b+half);
- return {valid:true,margin,half,ima,lira,total:s,transfer,payer,payee};
+ let payer, payee, transfer;
+ if(r.buyer===r.seller){
+   // En cas de bénéfice, le compte vendeur reverse sa moitié à l'autre.
+   // En cas de perte, l'autre compte contribue à hauteur de la moitié de la perte.
+   if(half>=0){payer=r.seller;payee=r.seller==='Ima'?'Lira':'Ima';transfer=half;}
+   else{payer=r.seller==='Ima'?'Lira':'Ima';payee=r.seller;transfer=Math.abs(half);}
+ }else{
+   // Le vendeur reverse au compte acheteur la mise récupérée + sa part du résultat.
+   if(buyerPart>=0){payer=r.seller;payee=r.buyer;transfer=buyerPart;}
+   else{payer=r.buyer;payee=r.seller;transfer=Math.abs(buyerPart);}
+ }
+ return {valid:true,profit,half,ima,lira,payer,payee,transfer};
 }
 function totals(){
- let investment=0,revenue=0,profit=0,valid=0,missing=0,ima=0,lira=0,paid=0,pending=0;
- rows.forEach(r=>{let c=calc(r);if(c.valid){valid++;investment+=Number(r.buy);revenue+=Number(r.sell);profit+=c.margin;ima+=c.ima;lira+=c.lira;if(r.done)paid++;else pending++;}else if(r.buy!=null||r.sell!=null)missing++;});
- return {investment,revenue,profit,valid,paid,pending,missing,ima,lira};
+ let investment=0,revenue=0,profit=0,ima=0,lira=0,count=0,done=0,pending=0,incomplete=0;
+ rows.forEach(r=>{const c=calc(r);if(c.valid){count++;investment+=Number(r.buy);revenue+=Number(r.sell);profit+=c.profit;ima+=c.ima;lira+=c.lira;r.done?done++:pending++}else if(r.buy!==null||r.sell!==null)incomplete++});
+ return {investment,revenue,profit,ima,lira,count,done,pending,incomplete};
 }
-function render(){
- save();const t=totals();
- document.getElementById('mainKpis').innerHTML=[
- kpi('Chiffre d’affaires',euro(t.revenue),`${t.valid} produit(s) avec achat, vente et rôles renseignés`),
- kpi('Investissement',euro(t.investment),'Somme des prix d’achat des ventes calculables'),
- kpi('Bénéfice brut',euro(t.profit),'Chiffre d’affaires − investissement'),
- kpi('Marge moyenne / produit',euro(t.valid?t.profit/t.valid:0),`${t.valid?((t.profit/t.valid)/(t.revenue/t.valid||1)*100).toFixed(1):'0'} % du CA en moyenne`)
- ].join('');
- document.getElementById('alerts').innerHTML=`<div class="list">
- <div class="lineitem"><span>Produits enregistrés</span><b>${rows.length}</b></div>
- <div class="lineitem"><span>Lignes à compléter (prix ou vendeur/acheteur manquant)</span><b>${t.missing}</b></div>
- <div class="lineitem"><span>Virements marqués effectués</span><b>${t.paid}</b></div>
- <div class="lineitem"><span>Virements en attente / non confirmés</span><b>${t.pending}</b></div>
- </div>`;
- renderProducts();renderAccounts();renderStats();
-}
-function renderProducts(){
- const q=(document.getElementById('search')?.value||'').toLowerCase();
- document.getElementById('productRows').innerHTML=rows.filter(r=>r.name.toLowerCase().includes(q)).map(r=>{
- const c=calc(r),idx=rows.indexOf(r);
- const inp=(field,val,cls,type='text')=>`<input class="${cls||''}" type="${type}" ${type==='number'?'step="0.01"':''} value="${val??''}" data-i="${idx}" data-f="${field}" aria-label="${field}">`;
- const person=(field,val)=>`<select class="person" data-i="${idx}" data-f="${field}"><option value="">—</option><option ${val==='Ima'?'selected':''}>Ima</option><option ${val==='Lira'?'selected':''}>Lira</option></select>`;
- return `<tr>
- <td>${inp('name',r.name,'name')}</td><td>${person('buyer',r.buyer)}</td><td>${person('seller',r.seller)}</td>
- <td>${inp('buy',r.buy,'num','number')}</td><td>${inp('sell',r.sell,'num','number')}</td>
- <td class="money">${c.valid?euro(c.margin):'—'}</td><td class="money">${c.valid?euro(c.half):'—'}</td>
- <td class="money">${c.valid?euro(c.ima):'—'}</td><td class="money">${c.valid?euro(c.lira):'—'}</td>
- <td class="money">${c.valid?`${c.payer} → ${c.payee} : ${euro(c.transfer)}`:'—'}</td>
- <td><select class="status" data-i="${idx}" data-f="done"><option value="false" ${!r.done?'selected':''}>En attente</option><option value="true" ${r.done?'selected':''}>✓ Effectué</option></select></td>
- <td><button class="btn" data-delete="${idx}" title="Supprimer">✕</button></td></tr>`;
- }).join('')||'<tr><td colspan="12" class="muted">Aucun résultat.</td></tr>';
+function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(rows))}catch(e){alert('Le navigateur ne permet pas de sauvegarder localement. Exportez régulièrement une sauvegarde.')}}
+function card(label,value,sub=''){return `<div class="card"><div class="klabel">${label}</div><div class="kvalue">${value}</div><div class="ksub">${sub}</div></div>`}
+function personSelect(field,value,i){return `<select class="person" data-i="${i}" data-f="${field}"><option value="">—</option><option value="Ima" ${value==='Ima'?'selected':''}>Ima</option><option value="Lira" ${value==='Lira'?'selected':''}>Lira</option></select>`}
+function renderHistory(){
+ const q=($('search').value||'').toLocaleLowerCase('fr');
+ const t=totals();
+ $('historyKpis').innerHTML=card('Articles dans l’historique',rows.length,'Toutes les lignes, y compris incomplètes')+card('Ventes calculables',t.count,'Achat, vente, acheteur et vendeur renseignés')+card('Virements effectués',t.done,'Cases Done de la photo')+card('À compléter',t.incomplete,'Lignes avec données manquantes');
+ $('historyRows').innerHTML=rows.map((r,i)=>({r,i})).filter(x=>String(x.r.name??'').toLocaleLowerCase('fr').includes(q)).map(({r,i})=>{
+ const c=calc(r);
+ const text=(f,v,cl='')=>`<input class="${cl}" type="text" value="${esc(v??'')}" data-i="${i}" data-f="${f}">`;
+ const num=(f,v)=>`<input type="number" step=".01" value="${v??''}" data-i="${i}" data-f="${f}">`;
+ return `<tr><td>${text('name',r.name,'name')}</td><td>${personSelect('buyer',r.buyer,i)}</td><td>${personSelect('seller',r.seller,i)}</td><td>${num('buy',r.buy)}</td><td>${num('sell',r.sell)}</td><td class="money">${c.valid?money(c.profit):'—'}</td><td class="money">${c.valid?money(c.half):'—'}</td><td>${num('sharedSource',r.sharedSource)}</td><td class="money">${c.valid?money(c.ima):'—'}</td><td class="money">${c.valid?money(c.lira):'—'}</td><td class="money">${c.valid?`${esc(c.payer)} → ${esc(c.payee)} : ${money(c.transfer)}`:'—'}</td><td><select class="status" data-i="${i}" data-f="done"><option value="false" ${!r.done?'selected':''}>À faire</option><option value="true" ${r.done?'selected':''}>✓ Effectué</option></select></td><td><button class="btn" data-del="${i}">✕</button></td></tr>`;
+ }).join('')||'<tr><td colspan="13">Aucun article ne correspond à la recherche.</td></tr>';
 }
 function renderAccounts(){
- const t=totals(),net=t.ima-t.lira;
- const pending=rows.filter(r=>calc(r).valid&&!r.done).length,done=rows.filter(r=>calc(r).valid&&r.done).length;
- document.getElementById('balances').innerHTML=`
- <div class="card"><h3>À recevoir par Ima</h3><div class="big">${euro(t.ima)}</div><p class="muted small">Sommes attribuées au compte Ima : remboursement des achats avancés + parts de bénéfice.</p></div>
- <div class="card"><h3>À recevoir par Lira</h3><div class="big">${euro(t.lira)}</div><p class="muted small">Sommes attribuées au compte Lira : remboursement des achats avancés + parts de bénéfice.</p></div>
- <div class="card"><h3>Montants attribués aux comptes</h3><div class="big">${euro(Math.abs(net))}</div><p class="muted small">${net>0?'Le compte Ima reçoit davantage au total':net<0?'Le compte Lira reçoit davantage au total':'Les montants attribués sont équilibrés'}. Les transferts par vente ci-dessous indiquent comment rééquilibrer les comptes.</p></div>
- <div class="card"><h3>État des virements</h3><div class="big">${done} / ${done+pending}</div><p class="muted small">${done} effectué(s) · ${pending} en attente ou non confirmés.</p></div>`;
- document.getElementById('transferRows').innerHTML=rows.map((r,i)=>{const c=calc(r);if(!c.valid)return '';
- return `<tr><td>${esc(r.name)}</td><td>${esc(r.buyer)}</td><td>${esc(r.seller)}</td><td>${esc(c.payer)}</td><td>${esc(c.payee)}</td><td>${euro(c.transfer)}</td><td><select data-i="${i}" data-f="done"><option value="false" ${!r.done?'selected':''}>En attente</option><option value="true" ${r.done?'selected':''}>✓ Effectué</option></select></td></tr>`}).join('')||'<tr><td colspan="6">Aucune ligne calculable.</td></tr>';
+ const t=totals(),diff=t.ima-t.lira;
+ $('balances').innerHTML=`<div class="card personcard"><h3>Compte Ima reçoit</h3><div class="big">${money(t.ima)}</div><div class="small muted">Mises d'achat remboursées + moitié du bénéfice attribuée à Ima.</div></div><div class="card personcard"><h3>Compte Lira reçoit</h3><div class="big">${money(t.lira)}</div><div class="small muted">Mises d'achat remboursées + moitié du bénéfice attribuée à Lira.</div></div><div class="card personcard"><h3>Écart entre les deux comptes</h3><div class="big">${money(Math.abs(diff))}</div><div class="small muted">${diff>0?'Le total attribué à Ima est supérieur.':diff<0?'Le total attribué à Lira est supérieur.':'Les totaux attribués sont égaux.'}</div></div><div class="card personcard"><h3>Suivi des transferts</h3><div class="big">${t.done} / ${t.done+t.pending}</div><div class="small muted">${t.done} effectué(s), ${t.pending} à faire ou non confirmés.</div></div>`;
+ const eligible=rows.map((r,i)=>({r,i,c:calc(r)})).filter(x=>x.c.valid);
+ $('transferSummary').textContent=`${eligible.length} ventes calculables. Le compte vendeur transfère le montant affiché au compte destinataire.`;
+ $('transferRows').innerHTML=eligible.map(({r,i,c})=>`<tr><td>${esc(r.name)}</td><td>${esc(c.payer)}</td><td>${esc(c.payee)}</td><td>${money(c.transfer)}</td><td><select data-i="${i}" data-f="done"><option value="false" ${!r.done?'selected':''}>À faire</option><option value="true" ${r.done?'selected':''}>✓ Effectué</option></select></td></tr>`).join('')||'<tr><td colspan="5">Aucune vente calculable.</td></tr>';
+}
+function setupCanvas(id){const c=$(id),dpr=window.devicePixelRatio||1,w=c.clientWidth||480,h=280;c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);return {ctx,w,h}}
+function drawMargin(data){
+ const {ctx:x,w,h}=setupCanvas('marginChart');x.clearRect(0,0,w,h);if(!data.length){x.fillStyle='#777';x.fillText('Pas encore de données',12,24);return}
+ const left=34,top=15,bottom=82,ph=h-top-bottom,max=Math.max(1,...data.map(d=>Math.abs(d.c.profit))),slot=(w-left-8)/data.length,bw=Math.max(7,Math.min(28,slot*.58));
+ for(let k=0;k<=4;k++){let y=top+ph*k/4;x.strokeStyle='#e6e7ef';x.beginPath();x.moveTo(left,y);x.lineTo(w-5,y);x.stroke();x.fillStyle='#777';x.font='10px system-ui';x.fillText((max*(1-k/4)).toFixed(0),3,y+3)}
+ data.forEach((d,i)=>{const v=d.c.profit,bh=Math.abs(v)/max*ph,bx=left+i*slot+(slot-bw)/2,by=v>=0?top+ph-bh:top+ph;x.fillStyle=v>=0?'#6b5bd2':'#c24b4b';x.fillRect(bx,by,bw,bh);x.save();x.translate(bx+bw/2,top+ph+8);x.rotate(-.8);x.textAlign='right';x.fillStyle='#606477';x.font='10px system-ui';x.fillText(d.r.name.slice(0,22),0,0);x.restore()});
+}
+function drawCompare(investment,revenue){
+ const {ctx:x,w,h}=setupCanvas('compareChart');x.clearRect(0,0,w,h);const max=Math.max(1,investment,revenue),top=18,base=h-44,ph=base-top;
+ for(let k=0;k<=4;k++){const y=top+ph*k/4;x.strokeStyle='#e6e7ef';x.beginPath();x.moveTo(36,y);x.lineTo(w-8,y);x.stroke();x.fillStyle='#777';x.font='10px system-ui';x.fillText((max*(1-k/4)).toFixed(0),3,y+3)}
+ [{v:investment,l:'Investissement',c:'#9b91e8'},{v:revenue,l:'Chiffre d’affaires',c:'#269b73'}].forEach((d,i)=>{const bw=Math.min(75,w*.18),bx=w*.32+i*(bw+24),bh=d.v/max*ph;x.fillStyle=d.c;x.fillRect(bx,base-bh,bw,bh);x.fillStyle='#555';x.font='10px system-ui';x.textAlign='center';x.fillText(money(d.v),bx+bw/2,base-bh-7);x.fillText(d.l,bx+bw/2,h-13)});x.textAlign='left';
 }
 function renderStats(){
- const t=totals(),avg=t.valid?t.profit/t.valid:0,rate=t.revenue?t.profit/t.revenue*100:0,roi=t.investment?t.profit/t.investment*100:0;
- document.getElementById('statsKpis').innerHTML=[
- kpi('Chiffre d’affaires',euro(t.revenue),'Total des prix de vente renseignés et calculables'),
- kpi('Investissement',euro(t.investment),'Total des prix d’achat correspondants'),
- kpi('Bénéfice brut',euro(t.profit),'Avant éventuels frais non renseignés'),
- kpi('Marge moyenne',euro(avg),`Taux de marge global : ${rate.toFixed(1)} % · Rentabilité : ${roi.toFixed(1)} %`)
- ].join('');
- const data=rows.map(r=>({name:r.name, ...calc(r),buy:num(r.buy),sell:num(r.sell)})).filter(x=>x.valid);
- document.getElementById('statsRows').innerHTML=data.map(x=>`<tr><td>${esc(x.name)}</td><td>${euro(x.buy)}</td><td>${euro(x.sell)}</td><td>${euro(x.margin)}</td><td>${x.sell?((x.margin/x.sell)*100).toFixed(1)+' %':'—'}</td><td>${x.buy?((x.margin/x.buy)*100).toFixed(1)+' %':'—'}</td></tr>`).join('')||'<tr><td colspan="6">Pas encore assez de données.</td></tr>';
- drawBars('marginChart',data.map(x=>({label:x.name,value:x.margin})),[{key:'value',color:'#6b5bd2'}]);
- drawCompare('compareChart',t.investment,t.revenue);
+ const t=totals(),avg=t.count?t.profit/t.count:0,rate=t.revenue?t.profit/t.revenue*100:0,roi=t.investment?t.profit/t.investment*100:0;
+ $('statsKpis').innerHTML=card('Chiffre d’affaires',money(t.revenue),'Sur les ventes calculables')+card('Investissement',money(t.investment),'Achats associés aux ventes calculables')+card('Bénéfice brut',money(t.profit),'CA moins investissements')+card('Bénéfice moyen / vente',money(avg),`Marge globale ${rate.toFixed(1)} % · Rentabilité ${roi.toFixed(1)} %`);
+ const data=rows.map(r=>({r,c:calc(r)})).filter(x=>x.c.valid);
+ $('statsRows').innerHTML=data.map(({r,c})=>`<tr><td>${esc(r.name)}</td><td>${money(r.buy)}</td><td>${money(r.sell)}</td><td>${money(c.profit)}</td><td>${r.sell?((c.profit/r.sell)*100).toFixed(1)+' %':'—'}</td><td>${r.buy?((c.profit/r.buy)*100).toFixed(1)+' %':'—'}</td></tr>`).join('')||'<tr><td colspan="6">Pas encore de ventes calculables.</td></tr>';
+ drawMargin(data);drawCompare(t.investment,t.revenue);
 }
-function canvasSetup(id){const c=document.getElementById(id),dpr=window.devicePixelRatio||1,w=c.clientWidth||500,h=280;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);return {x,w,h}}
-function drawBars(id,data,series){
- const {x,w,h}=canvasSetup(id);x.clearRect(0,0,w,h);if(!data.length){x.fillStyle='#777';x.fillText('Les marges apparaîtront lorsque les prix seront renseignés.',10,30);return}
- const max=Math.max(1,...data.map(d=>Math.abs(d.value))),left=38,bottom=75,top=14,plotH=h-top-bottom,barW=Math.max(8,Math.min(28,(w-left-10)/data.length*.58)),gap=(w-left-10)/data.length;
- x.font='10px system-ui';x.strokeStyle='#e6e8f0';x.fillStyle='#777';for(let j=0;j<=4;j++){let y=top+plotH*j/4;x.beginPath();x.moveTo(left,y);x.lineTo(w-8,y);x.stroke();x.fillText((max*(1-j/4)).toFixed(0),3,y+3)}
- data.forEach((d,i)=>{let bh=Math.abs(d.value)/max*plotH,bx=left+i*gap+(gap-barW)/2,by=d.value>=0?top+plotH-bh:top+plotH;x.fillStyle=d.value>=0?'#6b5bd2':'#c85b5b';x.fillRect(bx,by,barW,bh);x.save();x.translate(bx+barW/2,top+plotH+7);x.rotate(-Math.PI/4);x.textAlign='right';x.fillStyle='#64697c';x.fillText(d.label.length>20?d.label.slice(0,19)+'…':d.label,0,0);x.restore()});
+function render(){
+ persist();
+ try{renderHistory();}catch(err){
+   console.error('Erreur affichage historique',err);
+   $('historyRows').innerHTML='<tr><td colspan="13">Impossible de charger l’historique. Clique sur « Restaurer les 20 lignes photo » pour réinitialiser les données locales.</td></tr>';
+ }
+ try{renderAccounts();renderStats();}catch(err){console.error('Erreur affichage statistiques',err)}
 }
-function drawCompare(id,investment,revenue){
- const {x,w,h}=canvasSetup(id);x.clearRect(0,0,w,h);const max=Math.max(1,investment,revenue),base=h-42,top=20,ph=base-top;
- for(let i=0;i<=4;i++){let y=top+ph*i/4;x.strokeStyle='#e6e8f0';x.beginPath();x.moveTo(38,y);x.lineTo(w-10,y);x.stroke();x.fillStyle='#777';x.font='10px system-ui';x.fillText((max*(1-i/4)).toFixed(0),3,y+3)}
- [{v:investment,l:'Investissement',c:'#9b91e8'},{v:revenue,l:'Chiffre d’affaires',c:'#269b73'}].forEach((d,i)=>{let bw=Math.min(70,w*.18),bx=w*.34+i*(bw+22),bh=d.v/max*ph;x.fillStyle=d.c;x.fillRect(bx,base-bh,bw,bh);x.fillStyle='#555';x.textAlign='center';x.font='11px system-ui';x.fillText(euro(d.v),bx+bw/2,base-bh-7);x.fillText(d.l,bx+bw/2,h-15)});x.textAlign='left';
-}
-function switchTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='stats')renderStats()}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-window.switchTab=switchTab;
-document.addEventListener('change',e=>{const el=e.target;if(el.dataset.i===undefined||!el.dataset.f)return;const r=rows[Number(el.dataset.i)],f=el.dataset.f;let v=el.value;if(f==='done')v=v==='true';else if(f==='buy'||f==='sell')v=v===''?null:Number(v);r[f]=v;render()});
-document.addEventListener('click',e=>{if(e.target.dataset.delete!==undefined){if(confirm('Supprimer cet article ?')){rows.splice(Number(e.target.dataset.delete),1);render()}}});
-document.getElementById('addRow').onclick=()=>{rows.push({id:Date.now(),name:'Nouvel article',buyer:'',seller:'',buy:null,sell:null,done:false});render();};
-document.getElementById('search').addEventListener('input',renderProducts);
-document.getElementById('exportJson').onclick=()=>{const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'});download(blob,'ima-lira-sauvegarde.json')};
-function download(blob,name){const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d))throw Error();rows=d;render();alert('Sauvegarde importée.')}catch(err){alert('Fichier JSON invalide.')}e.target.value=''};
-window.addEventListener('resize',()=>{if(document.getElementById('stats').classList.contains('active'))renderStats()});
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='stats')renderStats()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('search').addEventListener('input',renderHistory);
+$('add').addEventListener('click',()=>{rows.push({id:Date.now(),name:'Nouvel article',buyer:'',seller:'',buy:null,sell:null,sharedSource:null,done:false});render();$('historyRows').lastElementChild?.scrollIntoView({block:'nearest'});});
+$('reset').addEventListener('click',()=>{
+ if(!confirm('Restaurer les 20 lignes d’origine de la photo ? Les modifications actuellement enregistrées dans ce navigateur seront remplacées.'))return;
+ rows=SEED.map((r,i)=>({id:i+1,name:r[0],buyer:r[1],seller:r[2],buy:r[3],sell:r[4],sharedSource:r[5],done:r[6]}));
+ render();$('search').value='';renderHistory();
+});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.i===undefined||!el.dataset.f)return;const r=rows[Number(el.dataset.i)];if(!r)return;const f=el.dataset.f;let v=el.value;if(f==='done')v=v==='true';else if(['buy','sell','sharedSource'].includes(f))v=v===''?null:Number(v);r[f]=v;render()});
+document.addEventListener('click',e=>{if(e.target.dataset.del!==undefined){const i=Number(e.target.dataset.del);if(confirm('Supprimer cet article de l’historique ?')){rows.splice(i,1);render()}}});
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+$('export').onclick=()=>download(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}),'ima-lira-sauvegarde.json');
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();rows=data;render();alert('Sauvegarde importée.')}catch(err){alert('Fichier JSON invalide.')}e.target.value=''};
+window.addEventListener('resize',()=>{renderStats()});
 render();
 </script>
 </body></html>
