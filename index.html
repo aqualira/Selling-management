@@ -88,6 +88,18 @@ h2{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:26px 4px 12px}
 .acts{display:grid;gap:10px}.acts.two{grid-template-columns:1fr 2fr}
 #toast{position:fixed;left:14px;right:14px;bottom:calc(172px + var(--sb));max-width:532px;margin:auto;z-index:30;background:#25233d;color:#fff;border-radius:18px;padding:6px 8px 6px 18px;display:none;align-items:center;justify-content:space-between;gap:10px;min-height:52px;box-shadow:0 12px 30px #0005}
 #toast.show{display:flex}#toast button{color:#b8b2ff;font-weight:800;height:44px;padding:0 12px}
+.top{display:flex;gap:12px;align-items:flex-start}.tx{flex:1;min-width:0}
+.th{position:relative;flex:none;width:66px;height:66px;border-radius:18px;overflow:hidden;background:var(--line)}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th b{position:absolute;right:4px;bottom:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#000b;color:#fff;font-size:11px;display:grid;place-items:center}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:26px;color:var(--pri);width:100%}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile span{font-size:13px;font-weight:600}
+.tile.add,.tile.ghost{border:2px dashed var(--line)}.tile.ghost{opacity:.4}
+.tile .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;background:#000b;color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
+#vwr{background:#000;z-index:25;align-items:stretch;backdrop-filter:none}
+#vwr .rail{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#vwr .rail img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+#vwr .cl{position:absolute;top:calc(12px + var(--st));right:14px;width:46px;height:46px;border-radius:50%;background:#ffffff2e;color:#fff;font-size:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -112,6 +124,7 @@ h2{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:26px 4px 12px}
 <button class="fab" id="add" aria-label="Ajouter un article">＋</button>
 <nav><button data-t="ops" class="on"><i>📦</i>Articles</button><button data-t="set"><i>⇄</i>Qui doit à qui</button><button data-t="stats"><i>📊</i>Stats</button></nav>
 <div id="toast"><span id="tmsg"></span><button id="tact"></button></div>
+<input id="imgIn" type="file" accept="image/*" hidden>
 <input id="file" type="file" accept=".json,application/json" hidden>
 
 <div class="sheet" id="edit"><div class="sc">
@@ -125,6 +138,7 @@ h2{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:26px 4px 12px}
   <div class="f"><label for="fBuy">Prix d'achat (€)</label><input type="text" id="fBuy" inputmode="decimal" placeholder="0"></div>
   <div class="f"><label for="fSell">Prix de vente (€)</label><input type="text" id="fSell" inputmode="decimal" placeholder="0"></div>
  </div>
+ <div class="f"><label>Photos (2 maximum)</label><div class="ph" id="ph"></div></div>
  <div class="prev" id="prev"></div>
  <button class="sw" id="fDone"><span>Virement effectué</span><i></i></button>
  <div class="acts two"><button class="btn dan" id="del">Supprimer</button><button class="btn" id="save">Enregistrer</button></div>
@@ -140,6 +154,7 @@ h2{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:26px 4px 12px}
  <p style="font-size:13px;color:var(--mut);margin:14px 2px 0">Les données restent enregistrées sur ce téléphone. Exporte-les de temps en temps pour garder une sauvegarde.</p>
 </div></div>
 
+<div class="sheet" id="vwr"><div class="rail" id="rail"></div><button class="cl" aria-label="Fermer">✕</button></div>
 <script>
 const KEY='ima-lira-ledger-v4',$=id=>document.getElementById(id);
 let rows=[],flt='all',draft=null,editI=-1,last={buyer:'',seller:''};
@@ -147,7 +162,7 @@ const fmt=n=>Number(n||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR
 const nval=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(',','.').replace(/\s/g,''));return isNaN(n)?null:n};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function normalise(d){const a=Array.isArray(d)?d:(d&&Array.isArray(d.transactions)?d.transactions:null);if(!a)throw Error('format');
- return a.map((x,i)=>({id:x.id??i+1,item:String(x.item??x.name??'Article sans nom'),buyer:x.buyer==='Ima'||x.buyer==='Lira'?x.buyer:'',seller:x.seller==='Ima'||x.seller==='Lira'?x.seller:'',buy:nval(x.buy),sell:nval(x.sell),done:x.done===true||x.transferStatus==='done'}))}
+ return a.map((x,i)=>({id:x.id??i+1,item:String(x.item??x.name??'Article sans nom'),buyer:x.buyer==='Ima'||x.buyer==='Lira'?x.buyer:'',seller:x.seller==='Ima'||x.seller==='Lira'?x.seller:'',buy:nval(x.buy),sell:nval(x.sell),done:x.done===true||x.transferStatus==='done',imgs:Array.isArray(x.imgs)?x.imgs.filter(k=>typeof k==='string').slice(0,2):[]}))}
 function calc(r){const b=nval(r.buy),s=nval(r.sell);if(b===null||s===null||!r.buyer||!r.seller)return null;
  const result=s-b,half=result/2;let ima=0,lira=0,from,to,amount;
  if(r.buyer===r.seller){if(r.buyer==='Ima'){ima=b+half;lira=half}else{lira=b+half;ima=half}
@@ -161,6 +176,15 @@ function sums(){let invest=0,revenue=0,result=0,toIma=0,toLira=0;
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}};
 const av=(n,z='')=>`<span class="av ${n==='Ima'?'':'l'} ${z}">${n[0]}</span>`;
 const hap=()=>navigator.vibrate&&navigator.vibrate(12);
+const IM={};let DB;
+const idb=()=>new Promise(r=>{try{const q=indexedDB.open('ima-lira-img',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>{DB=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
+const iput=(k,v)=>{try{DB.transaction('i','readwrite').objectStore('i').put(v,k)}catch(e){toast('Photo non enregistrée sur ce téléphone')}};
+const idel=k=>{try{DB.transaction('i','readwrite').objectStore('i').delete(k)}catch(e){}};
+const iall=()=>new Promise(r=>{try{const o=DB.transaction('i').objectStore('i'),ks=o.getAllKeys(),vs=o.getAll();vs.onsuccess=()=>{ks.result.forEach((k,i)=>IM[k]=vs.result[i]);r()};vs.onerror=()=>r()}catch(e){r()}});
+async function shrink(f){let b;try{b=await createImageBitmap(f)}catch(e){b=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(f)})}
+ const w=b.width||b.naturalWidth,h=b.height||b.naturalHeight,k=Math.min(1,1100/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+const thumb=(r,i)=>{const k=(r.imgs||[]).filter(k=>IM[k]);return k.length?`<div class="th" data-im="${i}"><img src="${IM[k[0]]}" alt="">${k.length>1?'<b>2</b>':''}</div>`:''};
 const sgn=n=>(n>0?'+':'')+fmt(n);
 
 function renderOps(){
@@ -168,8 +192,8 @@ function renderOps(){
  $('kpi').innerHTML=`<div class="wallet"><small>Reste à régler</small><div class="amt">${fmt(net)}</div><div class="dir">${net<.005?'Tout est à jour ✓':`${av(s.net>0?'Lira':'Ima')}<em>→</em>${av(s.net>0?'Ima':'Lira')}<span>${s.net>0?'Lira doit à Ima':'Ima doit à Lira'}</span>`}</div><div class="wrow"><div><span>Résultat total</span><b class="${s.result>=0?'wp':'wn'}">${sgn(s.result)}</b></div><div><span>Articles</span><b>${rows.length}</b></div></div></div>`;
  const q=$('q').value.trim().toLocaleLowerCase('fr');
  const L=rows.map((r,i)=>({r,i,c:calc(r)})).filter(({r,c})=>r.item.toLocaleLowerCase('fr').includes(q)&&(flt==='all'||(flt==='todo'&&c&&!r.done)||(flt==='done'&&c&&r.done)||(flt==='inc'&&!c))).reverse();
- $('list').innerHTML=L.length?L.map(({r,i,c})=>`<article class="op" data-edit="${i}"><div class="r1"><b>${esc(r.item)}</b><span class="res ${c?(c.result>=0?'pos':'neg'):''}">${c?sgn(c.result):''}</span></div>
- <div class="r2">${r.buy!==null?'Acheté '+fmt(r.buy)+(r.buyer?' par '+r.buyer:''):'Achat à renseigner'}${r.sell!==null?' · Vendu '+fmt(r.sell)+(r.seller?' par '+r.seller:''):''}</div>
+ $('list').innerHTML=L.length?L.map(({r,i,c})=>`<article class="op" data-edit="${i}"><div class="top">${thumb(r,i)}<div class="tx"><div class="r1"><b>${esc(r.item)}</b><span class="res ${c?(c.result>=0?'pos':'neg'):''}">${c?sgn(c.result):''}</span></div>
+ <div class="r2">${r.buy!==null?'Acheté '+fmt(r.buy)+(r.buyer?' par '+r.buyer:''):'Achat à renseigner'}${r.sell!==null?' · Vendu '+fmt(r.sell)+(r.seller?' par '+r.seller:''):''}</div></div></div>
  <div class="r3">${c?`<span class="tr">${av(c.from)}<em>→</em>${av(c.to)}<b>${fmt(c.amount)}</b></span><button class="chip ${r.done?'done':'todo'}" data-tog="${i}">${r.done?'✓ Effectué':'À faire'}</button>`:`<span class="r2">Infos manquantes</span><span class="chip inc">À compléter</span>`}</div></article>`).join('')
  :`<div class="empty">${rows.length?'Aucun article ne correspond.':'Aucun article pour l’instant.<br>Appuie sur ＋ pour ajouter le premier, ou importe un fichier depuis ⋮.'}</div>`}
 
@@ -194,7 +218,8 @@ function tab(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle
 /* feuilles (le bouton retour Android les ferme) */
 function openSheet(id){$(id).classList.add('open');history.pushState({s:1},'')}
 function closeSheet(){if(document.querySelector('.sheet.open'))history.back()}
-addEventListener('popstate',()=>document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open')));
+addEventListener('popstate',()=>{const o=document.querySelectorAll('.sheet.open');if(o.length)o[o.length-1].classList.remove('open')});
+$('vwr').onclick=closeSheet;
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeSheet()}));
 
 function toast(m,label,fn){$('tmsg').textContent=m;const b=$('tact');b.style.display=label?'':'none';b.textContent=label||'';b.onclick=()=>{fn&&fn();$('toast').classList.remove('show')};$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),4500)}
@@ -203,9 +228,12 @@ function toast(m,label,fn){$('tmsg').textContent=m;const b=$('tact');b.style.dis
 function prev(){const d={...draft,buy:nval($('fBuy').value),sell:nval($('fSell').value)},c=calc(d);
  $('prev').innerHTML=c?`Résultat <b class="${c.result>=0?'pos':'neg'}">${sgn(c.result)}</b> (${fmt(c.half)} chacun)<br>Virement : <b>${c.from} → ${c.to} ${fmt(c.amount)}</b>`:'Choisis acheteur et vendeur, puis saisis les deux prix pour voir le calcul.'}
 function paint(){document.querySelectorAll('#edit .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',draft[g.dataset.f]===b.dataset.v)));$('fDone').classList.toggle('on',draft.done);prev()}
-function openEdit(i){editI=i;draft=i<0?{id:Date.now(),item:'',buyer:last.buyer,seller:last.seller,buy:null,sell:null,done:false}:{...rows[i]};
+function renderPh(){$('ph').innerHTML=[0,1].map(i=>{const k=draft.imgs[i];return IM[k]?`<div class="tile" data-view="${i}"><img src="${IM[k]}" alt=""><button class="x" data-rm="${i}" aria-label="Retirer la photo">×</button></div>`:i===draft.imgs.length?`<button class="tile add" id="addPh">📷<span>Ajouter une photo</span></button>`:`<div class="tile ghost"></div>`}).join('')}
+function showViewer(keys,i){if(!keys.length)return;$('rail').innerHTML=keys.map(k=>`<img src="${IM[k]}" alt="">`).join('');openSheet('vwr');requestAnimationFrame(()=>$('rail').scrollLeft=i*$('rail').clientWidth)}
+$('imgIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||draft.imgs.length>1)return;try{const d=await shrink(f),k=draft.id+'-'+Date.now().toString(36);IM[k]=d;iput(k,d);draft.imgs.push(k);renderPh()}catch(x){toast('Image illisible')}};
+function openEdit(i){editI=i;draft=i<0?{id:Date.now(),item:'',buyer:last.buyer,seller:last.seller,buy:null,sell:null,done:false,imgs:[]}:{...rows[i]};
  $('eTitle').textContent=i<0?'Nouvel article':'Modifier l’article';$('del').style.display=i<0?'none':'';$('edit').querySelector('.acts').className=i<0?'acts':'acts two';
- $('fItem').value=draft.item;$('fBuy').value=draft.buy??'';$('fSell').value=draft.sell??'';paint();openSheet('edit');if(i<0)setTimeout(()=>$('fItem').focus(),250)}
+ $('fItem').value=draft.item;$('fBuy').value=draft.buy??'';$('fSell').value=draft.sell??'';draft.imgs=(draft.imgs||[]).filter(k=>IM[k]);renderPh();paint();openSheet('edit');if(i<0)setTimeout(()=>$('fItem').focus(),250)}
 document.querySelectorAll('#edit .seg button').forEach(b=>b.onclick=()=>{draft[b.parentNode.dataset.f]=b.dataset.v;paint()});
 $('fDone').onclick=()=>{draft.done=!draft.done;paint()};
 $('fBuy').oninput=$('fSell').oninput=prev;
@@ -215,6 +243,10 @@ $('del').onclick=()=>{const r=rows[editI],i=editI;closeSheet();rows.splice(i,1);
 
 /* clics */
 document.addEventListener('click',e=>{
+ const rm=e.target.closest('[data-rm]');if(rm){draft.imgs.splice(+rm.dataset.rm,1);renderPh();return}
+ const vw=e.target.closest('#ph [data-view]');if(vw){showViewer(draft.imgs,+vw.dataset.view);return}
+ if(e.target.closest('#addPh')){$('imgIn').click();return}
+ const im=e.target.closest('[data-im]');if(im){showViewer((rows[+im.dataset.im].imgs||[]).filter(k=>IM[k]),0);return}
  const t=e.target.closest('[data-tog]');
  if(t){const r=rows[+t.dataset.tog];r.done=!r.done;hap();render();toast(r.done?'Virement marqué effectué':'Virement remis à faire','Annuler',()=>{r.done=!r.done;render()});return}
  const ed=e.target.closest('[data-edit]');if(ed&&!e.target.closest('.chip'))openEdit(+ed.dataset.edit);
@@ -226,12 +258,13 @@ $('q').oninput=renderOps;$('add').onclick=()=>openEdit(-1);$('menuBtn').onclick=
 
 /* données */
 function download(obj,name){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);closeSheet();toast('Fichier téléchargé')}
-$('exportBtn').onclick=()=>download({version:1,currency:'EUR',transactions:rows.map(r=>({id:r.id,item:r.item,buyer:r.buyer||null,seller:r.seller||null,buy:r.buy,sell:r.sell,done:!!r.done}))},'ima-lira-donnees.json');
+$('exportBtn').onclick=()=>download({version:1,currency:'EUR',transactions:rows.map(r=>({id:r.id,item:r.item,buyer:r.buyer||null,seller:r.seller||null,buy:r.buy,sell:r.sell,done:!!r.done,imgs:r.imgs||[]})),images:Object.fromEntries(rows.flatMap(r=>r.imgs||[]).filter(k=>IM[k]).map(k=>[k,IM[k]]))},'ima-lira-donnees.json');
 $('tplBtn').onclick=()=>download({version:1,currency:'EUR',transactions:[{id:1,item:'Exemple de produit',buyer:'Ima',seller:'Lira',buy:20,sell:50,done:false}]},'modele-ima-lira.json');
 $('importBtn').onclick=()=>$('file').click();
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=normalise(JSON.parse(await f.text()));if(rows.length&&!confirm(`Remplacer les ${rows.length} article(s) actuels par les ${n.length} du fichier ?`)){e.target.value='';return}rows=n;$('q').value='';closeSheet();render();toast(n.length+' article(s) importé(s)')}catch(err){toast('Fichier non reconnu. Vérifie le format JSON.')}e.target.value=''};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const raw=JSON.parse(await f.text()),n=normalise(raw);if(rows.length&&!confirm(`Remplacer les ${rows.length} article(s) actuels par les ${n.length} du fichier ?`)){e.target.value='';return}rows=n;Object.entries((raw&&raw.images)||{}).forEach(([k,v])=>{if(typeof v==='string'&&v.startsWith('data:image/')){IM[k]=v;iput(k,v)}});$('q').value='';closeSheet();render();toast(n.length+' article(s) importé(s)')}catch(err){toast('Fichier non reconnu. Vérifie le format JSON.')}e.target.value=''};
 
 try{const s=localStorage.getItem(KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p))rows=normalise(p)}}catch(e){rows=[]}
 render();
+idb().then(iall).then(()=>{const u=new Set(rows.flatMap(r=>r.imgs||[]));Object.keys(IM).forEach(k=>{if(!u.has(k)){idel(k);delete IM[k]}});render()});
 </script>
 </body></html>
