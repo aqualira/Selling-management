@@ -138,6 +138,17 @@ button.bb{height:42px;padding:0 16px;font-size:14px;border-radius:21px;transitio
 .fch{display:flex;flex-wrap:wrap;gap:8px}
 .fc{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;background:var(--bg);font-weight:700;font-size:14px;color:var(--mut)}.fc small{opacity:.7;font-size:12px}
 .fc .dot{margin:0}.fc.on{background:var(--ink);color:var(--bg)}.fc:active{transform:scale(.96)}
+.fbar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:10px}
+.dd{position:relative;min-width:0}
+.dh2{width:100%;height:44px;padding:0 8px;border-radius:14px;background:var(--card);box-shadow:var(--sh);font-weight:700;font-size:13px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;white-space:nowrap}
+.dh2 span{overflow:hidden;text-overflow:ellipsis}.dh2 em{flex:none;font-size:10px;opacity:.7;transition:transform .15s}.dd.open .dh2 em{transform:rotate(180deg)}
+.dh2.on{background:var(--ink);color:var(--bg)}.dh2 .dot{margin:0;flex:none}.dh2:active{transform:scale(.97)}
+.ddm{position:absolute;top:calc(100% + 8px);left:0;min-width:244px;background:var(--card);border-radius:20px;padding:6px;box-shadow:0 18px 44px #1b1a2e40,0 0 0 1px var(--line);display:none;z-index:9}
+.dd.r .ddm{left:auto;right:0;min-width:210px}.dd.open .ddm{display:block;animation:ddm .16s ease-out}
+@keyframes ddm{from{opacity:0;transform:translateY(-6px)}}
+.di{display:flex;align-items:center;gap:10px;width:100%;height:48px;padding:0 14px;border-radius:14px;font-weight:600;font-size:15px;text-align:left}
+.di small{margin-left:auto;color:var(--mut);font-size:12px}.di .ck{width:16px;color:var(--pri);font-weight:800;text-align:right}.di.on,.di:active{background:var(--pri-s)}
+.di .dot{margin:0}.dot.z{background:transparent}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -148,8 +159,13 @@ button.bb{height:42px;padding:0 16px;font-size:14px;border-radius:21px;transitio
 <section class="view on" id="v-ops">
  <div id="kpi"></div>
  <div class="tools">
-  <div class="srow"><input class="q" id="q" type="search" placeholder="Rechercher un article ou une note"><button class="fb" id="fbtn" aria-label="Filtres"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg><b id="fbd"></b></button></div>
-  <div class="acf" id="acf"></div>
+  <input class="q" id="q" type="search" placeholder="Rechercher un article ou une note">
+  <div class="fbar">
+   <div class="dd"><button id="bS" data-dd></button><div class="ddm" id="mS"></div></div>
+   <div class="dd r"><button id="bP" data-dd></button><div class="ddm" id="mP"></div></div>
+   <button class="dh2" id="bI">À compléter</button>
+  </div>
+  
  </div>
  <div id="list"></div>
 </section>
@@ -199,12 +215,6 @@ button.bb{height:42px;padding:0 16px;font-size:14px;border-radius:21px;transitio
  <p style="font-size:13px;color:var(--mut);margin:14px 2px 0">Les données restent enregistrées sur ce téléphone. Exporte-les de temps en temps pour garder une sauvegarde.</p>
 </div></div>
 
-<div class="sheet" id="flt"><div class="sc"><div class="grab"></div><h3>Filtrer</h3>
- <h4>Suivi de l’article</h4><div class="fch" id="fS"></div>
- <h4>Virement d’argent</h4><div class="fch" id="fP"></div>
- <h4>Fiche produit</h4><div class="fch" id="fI"></div>
- <div class="acts two" style="margin-top:20px"><button class="btn sec" id="fReset">Réinitialiser</button><button class="btn" id="fApply"></button></div></div></div>
-
 <div class="sheet" id="vwr"><div class="rail" id="rail"></div><button class="cl" aria-label="Fermer">✕</button></div>
 <script>
 const KEY='ima-lira-ledger-v4',$=id=>document.getElementById(id);
@@ -250,8 +260,7 @@ const sgn=n=>(n>0?'+':'')+fmt(n);
 function renderOps(){
  const s=sums(),net=Math.abs(s.net);
  $('kpi').innerHTML=`<div class="wallet"><small>Reste à régler</small><div class="amt">${fmt(net)}</div><div class="dir">${net<.005?'Tout est à jour ✓':`${av(s.net>0?'Lira':'Ima')}<em>→</em>${av(s.net>0?'Ima':'Lira')}<span>${s.net>0?'Lira doit à Ima':'Ima doit à Lira'}</span>`}</div><div class="wrow"><div><span>Résultat total</span><b class="${s.result>=0?'wp':'wn'}">${sgn(s.result)}</b></div><div><span>Articles</span><b>${rows.length}</b></div></div></div>`;
- const A=[];if(fs)A.push(['s',`<i class="dot s-${fs}"></i>${SL[fs]}`]);if(fp)A.push(['p',PL[fp]]);
- $('acf').innerHTML=A.map(([k,h])=>`<button data-clr="${k}">${h}<span>✕</span></button>`).join('');$('fbtn').classList.toggle('has',A.length>0);$('fbd').textContent=A.length;
+ renderFb();
  const q=$('q').value.trim().toLocaleLowerCase('fr');
  const L=rows.map((r,i)=>({r,i,c:calc(r)})).filter(({r,c})=>(r.item+' '+(r.note||'')).toLocaleLowerCase('fr').includes(q)&&okF(r,c)).reverse();
  $('list').innerHTML=L.length?L.map(({r,i,c})=>`<article class="op" data-edit="${i}"><div class="top">${thumb(r,i)}<div class="tx"><div class="r1"><b>${esc(r.item)}</b><span class="res ${c?(c.result>=0?'pos':'neg'):''}">${c?sgn(c.result):''}</span></div>
@@ -321,9 +330,9 @@ $('del').onclick=()=>{const r=rows[editI],i=editI;detI=-1;closeSheet(9);rows.spl
 /* clics */
 document.addEventListener('click',e=>{
  const bb=e.target.closest('[data-bb]');if(bb){const k=bb.dataset.bb;hap();if(bb.closest('#fBb')){draft.state=draft.state===k?'':k;renderBb()}else{const r=rows[detI];r.state=r.state===k?'':k;render()}return}
- const fsb=e.target.closest('[data-fs]');if(fsb){fs=fs===fsb.dataset.fs?'':fsb.dataset.fs;renderFlt();renderOps();return}
- const fpb=e.target.closest('[data-fp]');if(fpb){fp=fp===fpb.dataset.fp?'':fpb.dataset.fp;renderFlt();renderOps();return}
- const cl=e.target.closest('[data-clr]');if(cl){if(cl.dataset.clr==='s')fs='';else fp='';renderOps();return}
+const dd=e.target.closest('[data-dd]');if(dd){const w=dd.parentNode,o=w.classList.contains('open');closeDD();if(!o)w.classList.add('open');return}
+ const pk=e.target.closest('[data-pick]');if(pk){const[g,k]=pk.dataset.pick.split(':');if(g==='S')fs=k;else fp=(k===''&&fp==='inc')?'inc':k;closeDD();renderOps();return}
+ if(e.target.closest('#bI')){fp=fp==='inc'?'':'inc';renderOps();return}
  if(e.target.closest('[data-eb]')){openEdit(detI);return}
  const gv=e.target.closest('[data-gv]');if(gv){showViewer((rows[detI].imgs||[]).filter(k=>IM[k]),+gv.dataset.gv);return}
  const pb=e.target.closest('[data-paste]');if(pb){const inp=$('fL'+pb.dataset.paste);navigator.clipboard.readText().then(t=>{inp.value=t.trim()}).catch(()=>toast('Collage impossible : appuie longuement dans le champ'));return}
@@ -337,12 +346,16 @@ document.addEventListener('click',e=>{
  if(e.target.id==='allDone'){const P=valid().filter(x=>!x.r.done);if(confirm(`Marquer ${P.length} virement(s) comme effectué(s) ?`)){P.forEach(x=>x.r.done=true);render();toast(P.length+' virement(s) marqué(s) effectué(s)','Annuler',()=>{P.forEach(x=>x.r.done=false);render()})}}
 });
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-function renderFlt(){const all=rows.map(r=>({r,c:calc(r)})),cnt=all.filter(({r,c})=>okF(r,c)).length,pc=k=>all.filter(({r,c})=>k==='todo'?c&&!r.done:k==='done'?c&&r.done:!c).length;
- $('fS').innerHTML=ST.map(([k,l])=>`<button class="fc s-${k}${fs===k?' on':''}" data-fs="${k}"><i class="dot"></i>${l}<small>${rows.filter(r=>r.state===k).length}</small></button>`).join('');
- const pb=(k,l)=>`<button class="fc${fp===k?' on':''}" data-fp="${k}">${l}<small>${pc(k)}</small></button>`;
- $('fP').innerHTML=pb('todo','À faire')+pb('done','Effectué');$('fI').innerHTML=pb('inc','À compléter');
- $('fApply').textContent=`Voir ${cnt} article${cnt>1?'s':''}`}
-$('fbtn').onclick=()=>{renderFlt();openSheet('flt')};$('fReset').onclick=()=>{fs=fp='';renderFlt();renderOps()};$('fApply').onclick=()=>closeSheet();
+const closeDD=()=>document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
+function renderFb(){
+ const all=rows.map(r=>({r,c:calc(r)})),pc=k=>all.filter(({r,c})=>c&&(k==='todo'?!r.done:r.done)).length,P={todo:'À faire',done:'Effectué'},pay=fp==='todo'||fp==='done';
+ const it=(g,k,l,n,on,cls)=>`<button class="di ${cls}${on?' on':''}" data-pick="${g}:${k}">${g==='S'?`<i class="dot${cls?'':' z'}"></i>`:''}${l}<small>${n}</small><span class="ck">${on?'✓':''}</span></button>`;
+ $('bS').className='dh2'+(fs?' on':'');$('bS').innerHTML=(fs?`<i class="dot s-${fs}"></i>`:'')+`<span>${fs?SL[fs]:'Suivi'}</span><em>▾</em>`;
+ $('mS').innerHTML=it('S','','Tous',rows.length,!fs,'')+ST.map(([k,l])=>it('S',k,l,rows.filter(r=>r.state===k).length,fs===k,'s-'+k)).join('');
+ $('bP').className='dh2'+(pay?' on':'');$('bP').innerHTML=`<span>${pay?P[fp]:'Virement'}</span><em>▾</em>`;
+ $('mP').innerHTML=it('P','','Tous',all.filter(x=>x.c).length,!pay,'')+Object.entries(P).map(([k,l])=>it('P',k,l,pc(k),fp===k,'')).join('');
+ $('bI').classList.toggle('on',fp==='inc')}
 $('mt').onclick=e=>{const b=e.target.closest('button');if(!b)return;met=b.dataset.m;document.querySelectorAll('#mt button').forEach(x=>x.classList.toggle('on',x===b));renderStats()};
 $('q').oninput=renderOps;$('add').onclick=()=>openEdit(-1);$('menuBtn').onclick=()=>openSheet('menu');
 
